@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coincoincé sur un outil lycée ?</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182133;
+      --border: rgba(242, 204, 96, 0.42);
+      --orange-border: rgba(240, 136, 62, 0.85);
+      --orange-bg: rgba(240, 136, 62, 0.13);
+      --orange-text: #ffd0a6;
+      --danger-border: rgba(248, 81, 73, 0.8);
+      --danger-bg: rgba(248, 81, 73, 0.12);
+      --danger-text: #ffb4ae;
+      --text: #eef2f8;
+      --muted: #9aa7bd;
+      --gold: #f2cc60;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 18px 0;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 20px;
+      width: 100%;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .site-icon {
+      flex-shrink: 0;
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 4px;
+      border: 1px solid rgba(242, 204, 96, 0.45);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    main {
+      flex: 1;
+      padding: 36px 0 56px;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .choice-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      color: var(--text);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--gold);
+      background: var(--surface-2);
+    }
+
+    .choice-img {
+      flex-shrink: 0;
+      width: 88px;
+      height: 88px;
+      border-radius: 12px;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 4px;
+      border: 1px solid rgba(242, 204, 96, 0.35);
+    }
+
+    .choice-body {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .choice-title {
+      font-weight: 620;
+      font-size: 1.05rem;
+      color: var(--gold);
+    }
+
+    .choice-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .alert-orange {
+      border: 1.5px solid var(--orange-border);
+      background: var(--orange-bg);
+      color: var(--orange-text);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      line-height: 1.65;
+      font-size: 0.98rem;
+    }
+
+    .alert-red {
+      border: 1.5px solid var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      line-height: 1.6;
+      font-size: 0.98rem;
+    }
+
+    .leaf {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .leaf-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin: 0 0 18px;
+    }
+
+    .leaf-img {
+      flex-shrink: 0;
+      width: 112px;
+      height: 112px;
+      border-radius: 14px;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 6px;
+      border: 1px solid rgba(242, 204, 96, 0.45);
+    }
+
+    .leaf-header h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      color: var(--gold);
+    }
+
+    .leaf h3 {
+      margin: 18px 0 8px;
+      font-size: 1.06rem;
+      color: var(--gold);
+    }
+
+    .leaf p {
+      margin: 0 0 14px;
+      font-size: 1.02rem;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    .leaf ul, .leaf ol {
+      margin: 0 0 14px;
+      padding-left: 22px;
+      display: grid;
+      gap: 9px;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .leaf p:last-child,
+    .leaf ul:last-child,
+    .leaf ol:last-child {
+      margin-bottom: 0;
+    }
+
+    .note-footer {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .nav-bar {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 15px;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--gold);
+      background: rgba(242, 204, 96, 0.14);
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    .copyright {
+      margin: 0;
+      font-size: 0.78rem;
+      font-style: italic;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap site-header">
+      <img class="site-icon" src="coince.png" alt="Coincoincé sur un outil lycée ?" />
+      <h1>Coincoincé sur un outil lycée ?</h1>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div id="view"></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="copyright">&copy; O. Becker 2027</p>
+    </div>
+  </footer>
+
+  <script>
+    const IMAGES = {
+      pronote: "pronote.png",
+      educonnect: "educonnect.png",
+      motspasse: "motspasse.png",
+      livres: "livres.png",
+      pix: "pix.png"
+    };
+
+    const NODE_IMAGES = {
+      // Boutons & pages Pronote
+      pronote: IMAGES.pronote,
+      pronote_aucun: IMAGES.pronote,
+      pronote_tel: IMAGES.pronote,
+      pronote_pc: IMAGES.pronote,
+      // Boutons & pages Educonnect
+      educonnect: IMAGES.educonnect,
+      // Boutons & pages Mots de passe
+      lisez_moi: IMAGES.motspasse,
+      gestionnaire_mdp: IMAGES.motspasse,
+      mdp_solide: IMAGES.motspasse,
+      mdp_iphone: IMAGES.motspasse,
+      mdp_android: IMAGES.motspasse,
+      mdp_alternatives: IMAGES.motspasse,
+      // Boutons & pages Livres numériques
+      livres: IMAGES.livres,
+      livres_consulter: IMAGES.livres,
+      livres_installer: IMAGES.livres,
+      // Boutons & pages Pix
+      pix: IMAGES.pix,
+      pix_acces: IMAGES.pix,
+      pix_campagnes: IMAGES.pix,
+      pix_certification: IMAGES.pix
+    };
+
+    const NODES = {
+      home: {
+        title: "Accueil",
+        choices: [
+          { label: "Lisez-moi", desc: "Mots de passe, sauvegarde de données : conseils", target: "lisez_moi" },
+          { label: "IACA", desc: "Démarrer une session sur un PC du lycée", target: "iaca" },
+          { label: "Pronote", desc: "Suivi de la scolarité", target: "pronote" },
+          { label: "Atrium", desc: "Centralise les livres numériques et quelques applications pédagogiques, connexion via Educonnect", target: "atrium" },
+          { label: "Educonnect", desc: "Connexion aux services de scolarité", target: "educonnect" },
+          { label: "Livres numériques", desc: "Consulter ou installer vos manuels", target: "livres" },
+          { label: "Pix", desc: "Parcours de formation au numérique tout au long de la scolarité", target: "pix" }
+        ]
+      },
+      lisez_moi: {
+        title: "Lisez-moi",
+        parent: "home",
+        alertOrange: "Vous êtes responsable de la conservation de vos accès. Les professeurs et personnels ne peuvent pas prendre en charge les oublis répétés de nombreux élèves, et le monde dans lequel nous vivons nécessite de penser une stratégie : de vous organiser définitivement sur ce point.",
+        choices: [
+          { label: "Gestionnaire de mots de passe", desc: "Indépendance en cas de changement ou perte de téléphone", target: "gestionnaire_mdp" },
+          { label: "Mot de passe solide", desc: "Méthode simple et critères usuels", target: "mdp_solide" }
+        ]
+      },
+      mdp_solide: {
+        title: "Mot de passe solide",
+        parent: "lisez_moi",
+        paragraphs: [
+          "Pensez à une phrase ou une chanson et modifiez la syntaxe.",
+          "Exemple : « petit chaperon rouge » pourrait devenir pt!tCHAp11rou$.",
+          "Ainsi votre mot de passe conviendra pour les cas usuels (longueur, chiffres, majuscules et minuscules, caractères spéciaux)."
+        ]
+      },
+      gestionnaire_mdp: {
+        title: "Gestionnaire de mots de passe",
+        parent: "lisez_moi",
+        paragraphs: [
+          "Un gestionnaire de mots de passe centralise vos identifiants dans un coffre chiffré, protégé par un mot de passe maître.",
+          "Il vous rend indépendant de votre téléphone : si vous changez de mobile, le perdez ou le cassez, vous pouvez retrouver vos accès depuis un ordinateur ou un nouvel appareil (à condition de connaître votre mot de passe maître et vos codes de secours).",
+          "Le petit carnet papier reste la solution antique, mais non idéale si vous y déposez des accès sensibles (comptes, identité, mails perso, etc.). Une solution en ligne est plus simple car rien à transporter : un seul mot de passe solide à mémoriser."
+        ],
+        choices: [
+          { label: "IPhone", desc: "Comment faire avec un iPhone (solutions gratuites)", target: "mdp_iphone" },
+          { label: "Android", desc: "Comment faire avec un Android (solutions gratuites)", target: "mdp_android" },
+          { label: "Alternatives gratuites", desc: "Bitwarden, KeePass et Proton Pass (hébergement)", target: "mdp_alternatives" }
+        ]
+      },
+      mdp_iphone: {
+        title: "Gestionnaire de mots de passe — iPhone",
+        parent: "gestionnaire_mdp",
+        paragraphs: [
+          "Sur iPhone, l'application Mots de passe d'Apple (gratuit, intégré à iCloud) permet de stocker vos identifiants.",
+          "Attention à la dépendance : si vous passez un jour sur Android ou Windows, l'exportation et la récupération demandent de l'anticipation. Un outil multi-plateforme reste plus souple."
+        ]
+      },
+      mdp_android: {
+        title: "Gestionnaire de mots de passe — Android",
+        parent: "gestionnaire_mdp",
+        paragraphs: [
+          "Sur Android, le Gestionnaire de mots de passe Google est gratuit, mais lié à votre compte Google.",
+          "Pour garder une vraie indépendance (PC, iPhone, changement de téléphone), vous pouvez utiliser une solution gratuite multi-plateforme."
+        ]
+      },
+      mdp_alternatives: {
+        title: "Alternatives gratuites (indépendantes du téléphone)",
+        parent: "gestionnaire_mdp",
+        paragraphs: [
+          "Des options gratuites permettent de retrouver vos mots de passe sur ordinateur, tablette ou téléphone avec un UNIQUE mot de passe maître :"
+        ],
+        bullets: [
+          "Bitwarden : offre gratuite multi-plateforme ; hébergement sur serveurs cloud aux États-Unis (ou auto-hébergement).",
+          "KeePass : logiciel gratuit et local (fichier chiffré à sauvegarder soi-même) ; hébergement chez vous / sur votre stockage choisi.",
+          "Proton Pass (Proton Europe) : offre gratuite multi-plateforme ; hébergé en Europe (Suisse)."
+        ],
+        noteFooter: "(vérification : déc. 2026)"
+      },
+      iaca: {
+        title: "IACA",
+        parent: "home",
+        paragraphs: [
+          "Seule la Vie scolaire possède les codes IACA.",
+          "Votre mot de passe est donné à votre première rentrée au lycée d'Apt, sinon c'est le même qu'au collège.",
+          "Il faut vraiment éviter d'y aller plusieurs fois car il y a trop de demandes répétitives à ce sujet : utiliser un gestionnaire de mots de passe, vous purgerez après votre départ du lycée."
+        ]
+      },
+      pronote: {
+        title: "Pronote",
+        parent: "home",
+        alertRed: "Évitez de connecter le tél avec le QR code, sinon vous n'aurez pas le mot de passe pour vous connecter sur un ordinateur ou changer de téléphone. Sauvegardez le MOT DE PASSE Pronote dans un gestionnaire de mots de passe.",
+        choices: [
+          { label: "Aucun accès", target: "pronote_aucun" },
+          { label: "Connecter Pronote sur mon tél", target: "pronote_tel" },
+          { label: "Connecter sur un PC", target: "pronote_pc" }
+        ]
+      },
+      pronote_aucun: {
+        title: "Pronote — je n'ai aucun accès",
+        parent: "pronote",
+        paragraphs: [
+          "Un mot de passe vous est donné à l'arrivée au lycée. Il faut l'utiliser pour la version en ligne ET l'appli sur le téléphone. Le lien web pour Pronote côté lycée est celui-ci : (à compléter...)",
+          "En cas de blocage total, la vie scolaire peut vous donner un code temporaire, ou M. Becker."
+        ]
+      },
+      pronote_tel: {
+        title: "Pronote — connecter Pronote sur mon tél",
+        parent: "pronote",
+        paragraphs: [
+          "Supprimer vos anciens comptes, ajouter un compte avec cette URL et mettre votre mdp."
+        ]
+      },
+      pronote_pc: {
+        title: "Pronote — connecter sur un PC",
+        parent: "pronote",
+        paragraphs: [
+          "Vous avez besoin de votre mot de passe."
+        ]
+      },
+      atrium: {
+        title: "Atrium",
+        parent: "home",
+        paragraphs: [
+          "Centralise les livres numériques et quelques applications pédagogiques, avec connexion via Educonnect."
+        ]
+      },
+      educonnect: {
+        title: "Educonnect",
+        parent: "home",
+        paragraphs: [
+          "Vous pourrez réinitialiser votre mot de passe en autonomie dès que vous aurez renseigné un mail valide et confirmé le lien reçu.",
+          "Un code temporaire est distribué puis vous personnalisez ce mot de passe.",
+          "En cas de blocage, voir Mme Reynaud à l'administration (éviter le plus possible de recourir à cette solution)."
+        ]
+      },
+      livres: {
+        title: "Livres numériques",
+        parent: "home",
+        choices: [
+          { label: "Consulter", target: "livres_consulter" },
+          { label: "Installer", target: "livres_installer" }
+        ]
+      },
+      livres_consulter: {
+        title: "Livres numériques — consulter",
+        parent: "livres",
+        alertOrange: "Attention, bug à contourner : parfois, pour ouvrir Correlyce et trouver vos livres, il faut ouvrir le lien dans un nouvel onglet (appui long sur tablette/téléphone ou clic droit sur ordinateur), sinon l'authentification recommence.",
+        paragraphs: [
+          "Connectez-vous à Atrium puis ouvrez vos manuels (ou consultez-les hors ligne si vous les avez déjà téléchargés dans leur lecteur)."
+        ]
+      },
+      livres_installer: {
+        title: "Livres numériques — installer pour consultation hors réseau",
+        parent: "livres",
+        customHtml: `
+          <p>Synthèse de la procédure officielle (<em>Les manuels sur la tablette</em>) pour installer et télécharger vos manuels hors connexion :</p>
+          <h3>Étape 1 importante (j'ai trace d'un bug dans l'appli de la tablette)</h3>
+          <ul>
+            <li>1. Désinstaller l'ancienne application <strong>l'ÉC</strong> si présente (appui long sur l'icône &gt; <em>Désinstaller</em>).</li>
+          </ul>
+          <h3>2. Installer / mettre à jour les lecteurs (sans les ouvrir)</h3>
+          <ul>
+            <li>Depuis <strong>Google Play</strong>, installer ou mettre à jour les lecteurs avant la première utilisation : <strong>Éducadhoc</strong>, <strong>Biblio Manuels</strong>, <strong>Lib Manuels</strong>, <strong>Lelivrescolaire.fr</strong>, <strong>Solaire</strong>, <strong>FLEX Manuel</strong>, <strong>Belin Éducation – Manuel Max</strong>.</li>
+            <li>Redémarrer la tablette après installation ou mise à jour.</li>
+          </ul>
+          <h3>3. Associer chaque manuel depuis Atrium</h3>
+          <ol>
+            <li>Se connecter à <strong>Atrium</strong>.</li>
+            <li>Ouvrir <strong>Apps &gt; Correlyce</strong> (appui long / nouvel onglet si besoin).</li>
+            <li>Cliquer sur le manuel demandé par l'enseignant pour l'associer au compte.</li>
+          </ol>
+          <h3>4. Télécharger dans l'application de lecture (obligatoire hors connexion)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Lecteur</th>
+                  <th>Depuis Correlyce / manuel</th>
+                  <th>Dans l'application</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Éducadhoc</td>
+                  <td><em>Télécharger le manuel</em> &gt; <em>Ouvrir l'application</em></td>
+                  <td>Ouverture et téléchargement automatiques</td>
+                </tr>
+                <tr>
+                  <td>Biblio Manuels</td>
+                  <td><em>Ouvrir dans l'application</em></td>
+                  <td>Accepter les autorisations si demandé, puis <em>Télécharger</em></td>
+                </tr>
+                <tr>
+                  <td>Lib Manuels</td>
+                  <td><em>Mon profil / Mon compte</em> &gt; <em>Ouvrir dans l'application</em></td>
+                  <td>Dans <em>Bibliothèque</em>, icône <em>Télécharger</em> sous la couverture</td>
+                </tr>
+                <tr>
+                  <td>Lelivrescolaire.fr</td>
+                  <td>Sommaire &gt; <em>Disponible hors connexion</em> &gt; <em>Continuer sur l'application</em></td>
+                  <td>Onglet <em>Manuels</em> &gt; bouton téléchargement en bas à droite (coche bleue)</td>
+                </tr>
+                <tr>
+                  <td>Solaire</td>
+                  <td><em>Accéder à l'application Solaire</em> &gt; <em>Ouvrir dans l'application</em></td>
+                  <td>Télécharger le manuel dans l'application pour l'usage hors ligne</td>
+                </tr>
+                <tr>
+                  <td>FLEX Manuel</td>
+                  <td><em>Ouvrir dans l'application</em> (installer si nécessaire, puis revenir)</td>
+                  <td>Télécharger le manuel dans l'application</td>
+                </tr>
+                <tr>
+                  <td>Belin Éducation – Manuel Max</td>
+                  <td><em>Utiliser l'application Manuel numérique Max</em></td>
+                  <td>Icône flèche vers le bas en bas de l'écran pour télécharger</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Important :</strong> ouvrir un manuel dans l'application ne suffit pas ; il doit être téléchargé pour être consulté sans Internet. Ensuite, l'ouverture directe depuis le lecteur est possible sans repasser par Atrium.</p>
+        `
+      },
+      pix: {
+        title: "Pix",
+        parent: "home",
+        choices: [
+          { label: "Accès", target: "pix_acces" },
+          { label: "Campagnes", target: "pix_campagnes" },
+          { label: "Certification", target: "pix_certification" }
+        ]
+      },
+      pix_acces: {
+        title: "Pix — accès",
+        parent: "pix",
+        paragraphs: [
+          "Par Atrium en étant connecté, vous devez être reconnu dans Pix directement, sinon accès par le site Pix.fr.",
+          "Bloqué ? M. Becker est administrateur de Pix au lycée et pourra vous débloquer (une seule fois...).",
+          "Votre mail vous permet de régénérer un mot de passe, mais encore une fois il faut le conserver définitivement pour être tranquille."
+        ]
+      },
+      pix_campagnes: {
+        title: "Pix — campagnes",
+        parent: "pix",
+        paragraphs: [
+          "Des campagnes obligatoires vous seront parfois indiquées avec un code.",
+          "Vous les ferez parfois en classe, parfois en autonomie."
+        ]
+      },
+      pix_certification: {
+        title: "Pix — certification",
+        parent: "pix",
+        paragraphs: [
+          "Au printemps de Terminale, vous passerez une épreuve officielle qui valide votre niveau.",
+          "Pour cela, il faut être « certifiable », c'est-à-dire avoir parcouru plusieurs domaines.",
+          "Vous pouvez vous former en autonomie sans limitation en parallèle de votre travail scolaire, c'est un plus pour la suite."
+        ]
+      }
+    };
+
+    let currentId = "home";
+
+    function capitalizeFirst(str) {
+      if (!str) return str;
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    function render() {
+      const node = NODES[currentId] || NODES.home;
+      const view = document.getElementById("view");
+      const alertOrangeHtml = node.alertOrange ? `<div class="alert-orange">${node.alertOrange}</div>` : "";
+      const alertRedHtml = node.alertRed ? `<div class="alert-red">${node.alertRed}</div>` : "";
+
+      const bulletsHtml = node.bullets
+        ? `<ul>${node.bullets.map(b => `<li>${b}</li>`).join("")}</ul>`
+        : "";
+
+      const noteFooterHtml = node.noteFooter
+        ? `<p class="note-footer">${node.noteFooter}</p>`
+        : "";
+
+      const pageImg = NODE_IMAGES[currentId];
+      const pageImgHtml = pageImg
+        ? `<img class="leaf-img" src="${pageImg}" alt="${node.title}" />`
+        : "";
+
+      const hasContent = node.paragraphs || node.bullets || node.customHtml;
+      const paragraphsHtml = hasContent
+        ? `<article class="leaf"><div class="leaf-header">${pageImgHtml}<h2>${node.title}</h2></div>${(node.paragraphs || []).map(p => `<p>${p}</p>`).join("")}${bulletsHtml}${node.customHtml || ""}${noteFooterHtml}</article>`
+        : "";
+
+      const choicesHtml = node.choices
+        ? `<div class="menu" style="${paragraphsHtml ? "margin-top:18px;" : ""}">
+            ${node.choices.map(c => {
+              const btnImg = NODE_IMAGES[c.target];
+              const btnImgHtml = btnImg
+                ? `<img class="choice-img" src="${btnImg}" alt="${c.label}" />`
+                : "";
+              return `
+                <button type="button" class="choice-btn" data-target="${c.target}">
+                  ${btnImgHtml}
+                  <span class="choice-body">
+                    <span class="choice-title">${capitalizeFirst(c.label)}</span>
+                    ${c.desc ? `<span class="choice-desc">${c.desc}</span>` : ""}
+                  </span>
+                </button>
+              `;
+            }).join("")}
+          </div>`
+        : "";
+
+      const navHtml = node.parent
+        ? `<div class="nav-bar">
+            <button type="button" class="nav-btn" id="upBtn">Retour (niveau supérieur)</button>
+            <button type="button" class="nav-btn" id="homeBtn">Accueil</button>
+          </div>`
+        : "";
+
+      view.innerHTML = `${alertOrangeHtml}${alertRedHtml}${paragraphsHtml}${choicesHtml}${navHtml}`;
+
+      view.querySelectorAll("[data-target]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentId = btn.dataset.target;
+          render();
+        });
+      });
+
+      const upBtn = document.getElementById("upBtn");
+      if (upBtn && node.parent) {
+        upBtn.addEventListener("click", () => {
+          currentId = node.parent;
+          render();
+        });
+      }
+
+      const homeBtn = document.getElementById("homeBtn");
+      if (homeBtn) {
+        homeBtn.addEventListener("click", () => {
+          currentId = "home";
+          render();
+        });
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
